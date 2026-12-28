@@ -1,5 +1,6 @@
 package com.shekar.springAI_learning.controller;
 
+import com.shekar.springAI_learning.Advisors.TokenUsageAuditAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,7 +21,8 @@ public class ChatController {
 
         return chatClient
                 .prompt()
-                //.system("act as a IT helpdesk team only")
+                //.advisors(new TokenUsageAuditAdvisor())  //adding advisors at request level
+                //.system("act as a IT helpdesk team only") //adding System message at request level
                 .user(message)
                 .call()
                 .content();
