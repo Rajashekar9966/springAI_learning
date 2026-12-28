@@ -16,8 +16,7 @@ public class ChatClientConfig {
     public ChatClient chatClient(ChatClient.Builder chatClientBuilder) {
        var options = GoogleGenAiChatOptions.builder()
                 .model("gemini-3.5-flash-lite")
-                .temperature(0.8)
-                .maxTokens(10000);
+                .temperature(0.8);
         return chatClientBuilder
                 .defaultOptions(options)
                // .defaultAdvisors(List.of(new TokenUsageAuditAdvisor(),new SimpleLoggerAdvisor()))  //Anothe way of passing defaultAdvisors
